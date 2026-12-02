@@ -1,19 +1,20 @@
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8f0ef;background:#101719;font-synthesis:none}
-*{box-sizing:border-box}
-body{margin:0}
-main{max-width:1440px;margin:auto;padding:26px 32px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8f0ef;background:#101719;font-synthesis:none;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:1440px;margin:auto;padding:24px 32px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
 h1{font-size:29px;margin:2px 0}
 .eyebrow,.muted,small{color:#8b9b9c}
 .eyebrow{letter-spacing:.16em;font-size:10px;font-weight:800}
-.pill{border:1px solid #344645;color:#b7d8c9;padding:9px 13px;border-radius:30px;font-size:12px}
+.pill{border:1px solid #344645;color:#b7d8c9;padding:9px 13px;border-radius:30px;font-size:12px;white-space:nowrap}
 .layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,.8fr);gap:20px}
 
 /* Map area */
 .map-column{display:flex;flex-direction:column;gap:12px}
-.map{position:relative;min-height:600px;height:100%;overflow:hidden;border:1px solid #344241;border-radius:18px;background:#172421;cursor:crosshair}
-.real-map-wrapper{position:relative;width:100%;height:100%;min-height:600px;border-radius:18px;overflow:hidden;border:1px solid #344241}
-.real-map-container{width:100%;height:100%;min-height:600px;background:#131c1b}
+.map-stage{position:relative;width:100%;min-height:540px;flex:1}
+.map{position:relative;min-height:540px;height:100%;overflow:hidden;border:1px solid #344241;border-radius:18px;background:#172421;cursor:crosshair}
+.real-map-wrapper{position:relative;width:100%;height:100%;min-height:540px;border-radius:18px;overflow:hidden;border:1px solid #344241}
+.real-map-container{width:100%;height:100%;min-height:540px;background:#131c1b;touch-action:none}
 
 /* Custom Leaflet Markers */
 .custom-pin{background:transparent;border:none}
@@ -39,32 +40,32 @@ h1{font-size:29px;margin:2px 0}
 .route line{stroke:#f7b16b;stroke-width:.4;stroke-dasharray:1.5 1}
 
 /* Badges and overlays */
-.coordbadge{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#0c1313e6;border:1px solid #3a5148;border-radius:7px;padding:6px 12px;font:12px ui-monospace,monospace;white-space:nowrap;z-index:500;box-shadow:0 2px 8px rgba(0,0,0,0.5)}
-.map-overlay-badge{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);background:#0c1313e6;border:1px solid #3a5148;border-radius:7px;padding:6px 12px;font:12px ui-monospace,monospace;white-space:nowrap;z-index:500;box-shadow:0 2px 8px rgba(0,0,0,0.5);pointer-events:none}
-.map-mode-toggle{display:flex;gap:8px;margin-bottom:8px}
+.coordbadge{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#0c1313e6;border:1px solid #3a5148;border-radius:7px;padding:6px 12px;font:12px ui-monospace,monospace;white-space:nowrap;z-index:500;box-shadow:0 2px 8px rgba(0,0,0,0.5);pointer-events:none}
+.map-mode-toggle{display:flex;gap:8px;margin-bottom:4px}
+.map-mode-toggle button{flex:1;min-height:44px}
 
-/* Joystick */
-.joystick-section{display:flex;justify-content:center;align-items:center;padding:12px 0}
-.joystick-wrapper{display:flex;flex-direction:column;align-items:center;gap:6px}
-.joystick-base{position:relative;width:120px;height:120px;border-radius:50%;background:#131d1e;border:2px solid #344846;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center;cursor:grab}
+/* Joystick (touch-safe for iPadOS / mobile Safari) */
+.joystick-section{display:flex;justify-content:center;align-items:center;padding:8px 0}
+.joystick-wrapper{display:flex;flex-direction:column;align-items:center;gap:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.joystick-base{position:relative;width:132px;height:132px;border-radius:50%;background:#131d1e;border:2px solid #344846;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:flex;align-items:center;justify-content:center;cursor:grab}
 .joystick-base.active{cursor:grabbing;border-color:#58deb3}
 .joystick-base.disabled{opacity:0.4;cursor:not-allowed}
-.joystick-ring{position:absolute;width:80px;height:80px;border-radius:50%;border:1px dashed #2d3e3c}
-.joystick-knob{width:36px;height:36px;border-radius:50%;background:#293b38;border:2px solid #58deb3;box-shadow:0 2px 6px rgba(0,0,0,0.4);pointer-events:none;transition:transform 0.05s ease-out}
+.joystick-ring{position:absolute;width:88px;height:88px;border-radius:50%;border:1px dashed #2d3e3c}
+.joystick-knob{width:42px;height:42px;border-radius:50%;background:#293b38;border:2px solid #58deb3;box-shadow:0 2px 6px rgba(0,0,0,0.4);pointer-events:none;transition:transform 0.05s ease-out}
 .joystick-axis{position:absolute;font:9px ui-monospace,monospace;color:#6b827f;pointer-events:none}
-.axis-n{top:6px}
-.axis-s{bottom:6px}
-.axis-e{right:8px}
-.axis-w{left:8px}
-.joystick-label{font-size:11px;color:#859996}
+.axis-n{top:7px}
+.axis-s{bottom:7px}
+.axis-e{right:9px}
+.axis-w{left:9px}
+.joystick-label{font-size:11px;color:#859996;text-align:center}
 
 /* Sidebar / Controls */
 aside{background:#192122;border:1px solid #303b3c;border-radius:18px;padding:22px}
 h2{font-size:15px;margin:0 0 13px}
 p{font-size:12px;line-height:1.6}
 label{display:block;font-size:12px;color:#b8c5c2;margin:14px 0}
-input:not([type=range]){display:block;width:100%;margin-top:6px;background:#101719;color:#f4f7f5;border:1px solid #3b4948;border-radius:8px;padding:11px;font:13px ui-monospace,monospace}
-button{font:600 12px system-ui,sans-serif;color:#dce7e3;background:#222d2e;border:1px solid #3a4747;border-radius:8px;padding:10px 12px;cursor:pointer}
+input:not([type=range]){display:block;width:100%;margin-top:6px;background:#101719;color:#f4f7f5;border:1px solid #3b4948;border-radius:8px;padding:11px;font:16px/1.2 ui-monospace,monospace;min-height:44px}
+button{font:600 13px system-ui,sans-serif;color:#dce7e3;background:#222d2e;border:1px solid #3a4747;border-radius:8px;padding:10px 12px;min-height:44px;cursor:pointer}
 button:hover{border-color:#66c5a2}
 button:disabled{opacity:.4;cursor:not-allowed}
 .primary{color:#071712;background:#66d8ad;border-color:#66d8ad}
@@ -73,7 +74,7 @@ aside>button{width:100%;margin:5px 0}
 .buttons{display:flex;gap:7px;margin:7px 0 14px}
 .buttons button{flex:1}
 .file-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.file-actions button{min-height:40px}
+.file-actions button{min-height:44px}
 hr{border:0;border-top:1px solid #344041;margin:20px 0}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stats div{background:#11191a;padding:10px;border-radius:8px}
@@ -83,17 +84,17 @@ hr{border:0;border-top:1px solid #344041;margin:20px 0}
 .favorite{display:flex;gap:5px;margin:7px 0}
 .favorite>button:first-child{flex:1;text-align:left}
 .favorite small{display:block;font:10px ui-monospace,monospace;margin-top:4px}
-.favorite>button:last-child{color:#f1aaa0}
+.favorite>button:last-child{color:#f1aaa0;min-width:44px}
 .notice{background:#172c27;border-left:2px solid #58c79e;padding:10px;color:#a9c7bb;margin-top:20px}
 .error{color:#ff9f90}
 
-@media(max-width:850px){
+@media(max-width:1024px){
   main{padding:18px}
   .layout{grid-template-columns:1fr}
-  .map,.real-map-wrapper,.real-map-container{min-height:420px}
+  .map-stage,.map,.real-map-wrapper,.real-map-container{min-height:440px}
 }
 @media(max-width:480px){
   main{padding:14px}
-  .map,.real-map-wrapper,.real-map-container{min-height:340px}
+  .map-stage,.map,.real-map-wrapper,.real-map-container{min-height:340px}
   .pill{font-size:10px}
 }

@@ -10,7 +10,8 @@ A aplicação opera de forma puramente interna por padrão. **Não altera o GPS 
 
 | Plataforma | Interface / Tecnologia | Comportamento e Limites |
 | :--- | :--- | :--- |
-| **Web** | React + TypeScript + Vite + Leaflet | Simulação interna com mapa geográfico (OpenStreetMap) ou esquemático; controle por joystick virtual e teclado; importação/exportação GPX/JSON; sincronização de favoritos via Supabase (opcional). |
+| **Web / PWA (iPadOS)** | React + TypeScript + Vite + Leaflet | Simulação interna com mapa geográfico (OpenStreetMap) ou esquemático; controle por joystick virtual e teclado; importação/exportação GPX/JSON; PWA instalável no Safari/iPadOS; sincronização de favoritos via Supabase (opcional). |
+| **iOS / iPadOS (Nativo)** | Capacitor 8 (Xcode / Swift Package Manager) | Empacotamento nativo da interface web para iPhone e iPad (`TARGETED_DEVICE_FAMILY = "1,2"`). Opera apenas com simulação interna (iPadOS não permite alteração de GPS global por apps). |
 | **Desktop** | Electron (Linux, Windows, macOS) | Empacotamento desktop seguro (`nodeIntegration: false`, `contextIsolation: true`, `sandbox: true`). Opera com a mesma simulação interna e arquivos locais. Não altera o provedor de localização do SO. |
 | **Android** | Kotlin + Jetpack Compose | Aplicativo demonstrativo de simulação interna de coordenadas em tela. Mock Location Provider sistêmico e serviço de primeiro plano não estão ativos nesta versão. |
 | **Nuvem (Opcional)** | Supabase (PostgreSQL + RLS) | Sincronização sob demanda de favoritos entre dispositivos para usuários cadastrados. Telemetria e histórico não são transmitidos. |
@@ -76,6 +77,12 @@ A aplicação opera de forma puramente interna por padrão. **Não altera o GPS 
    ./gradlew :app:assembleDebug :app:testDebugUnitTest
    ```
    O APK gerado ficará em `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+### Aplicativo iOS / iPadOS (iPad)
+
+Consulte [ios/README.md](ios/README.md) para as instruções completas de instalação no iPad:
+- **Via Safari (PWA, sem Mac)**: Execute `bash scripts/serve-ipad.sh` (ou acesse o deploy HTTPS na Vercel) e use **Compartilhar → Adicionar à Tela de Início** no Safari do iPad.
+- **Via projeto nativo (`.ipa`)**: Em um Mac com Xcode, rode `cd ios && npm ci && npm run sync && npm run open` (ou utilize o artefato não assinado gerado pelo workflow `.github/workflows/ios.yml` em `macos-latest` com assinatura via Xcode/Sideloadly).
 
 ---
 

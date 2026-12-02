@@ -38,16 +38,33 @@ approved=(
   README.md docs/ACCEPTANCE.md docs/ARCHITECTURE.md docs/DEPLOY.md docs/PRIVACY.md
   docs/STATE.md docs/TEST-REPORT.md docs/SUPABASE_SETUP.md docs/THIRD-PARTY.md .gitignore
   supabase/schema.sql supabase/remove_legacy_hooks.sql supabase/restrict_rls_event_trigger_execution.sql
-  web/package.json web/package-lock.json web/vite.config.ts
+  web/package.json web/package-lock.json web/vite.config.ts web/index.html web/src/main.tsx
+  web/public/manifest.webmanifest web/public/sw.js
+  web/public/icons/apple-touch-icon.png web/public/icons/icon-192.png web/public/icons/icon-512.png web/public/icons/icon-1024.png
   web/src/geo.ts web/src/geo.test.ts web/src/fileFormats.ts web/src/fileFormats.test.ts
   web/src/cloud.ts web/src/cloud.test.ts web/src/vite-env.d.ts web/.env.example
   web/src/ui/App.tsx web/src/ui/App.test.tsx web/src/ui/RealMap.tsx web/src/ui/Joystick.tsx web/src/ui/style.css
-  scripts/doctor.sh scripts/publish-github.sh
-  .github/workflows/web.yml .github/workflows/android.yml .github/workflows/desktop.yml
+  scripts/doctor.sh scripts/publish-github.sh scripts/serve-ipad.sh
+  .github/workflows/web.yml .github/workflows/android.yml .github/workflows/desktop.yml .github/workflows/ios.yml
   android/build.gradle.kts android/app/build.gradle.kts
   android/app/src/main/java/br/com/fakeloc/app/Geo.kt
   android/app/src/test/java/br/com/fakeloc/app/GeoTest.kt
   desktop/package.json desktop/package-lock.json desktop/main.js desktop/preload.js
+  ios/README.md ios/package.json ios/package-lock.json ios/capacitor.config.json
+  ios/xcode/.gitignore ios/xcode/debug.xcconfig
+  ios/xcode/App/App.xcodeproj/project.pbxproj
+  ios/xcode/App/App.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+  ios/xcode/App/App/AppDelegate.swift ios/xcode/App/App/SceneDelegate.swift ios/xcode/App/App/Info.plist
+  ios/xcode/App/App/Base.lproj/LaunchScreen.storyboard ios/xcode/App/App/Base.lproj/Main.storyboard
+  ios/xcode/App/App/Assets.xcassets/Contents.json
+  ios/xcode/App/App/Assets.xcassets/AppIcon.appiconset/Contents.json
+  ios/xcode/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
+  ios/xcode/App/App/Assets.xcassets/Splash.imageset/Contents.json
+  ios/xcode/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732.png
+  ios/xcode/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-1.png
+  ios/xcode/App/App/Assets.xcassets/Splash.imageset/splash-2732x2732-2.png
+  ios/xcode/App/CapApp-SPM/.gitignore ios/xcode/App/CapApp-SPM/Package.swift ios/xcode/App/CapApp-SPM/README.md
+  ios/xcode/App/CapApp-SPM/Sources/CapApp-SPM/CapApp-SPM.swift
 )
 
 if ! git check-ignore -q web/.env.local; then echo 'Erro: web/.env.local não está ignorado pelo Git.' >&2; exit 3; fi
@@ -138,7 +155,7 @@ if ((${#changed[@]})); then
   git diff --cached --check
   git diff --cached --stat -- "${changed[@]}"
   if ! git diff --cached --quiet -- "${changed[@]}"; then
-    commit_message='Refactor Supabase schema to be non-destructive, improve cloud sync tests, and harmonize documentation'
+    commit_message='Add iPadOS/iOS support via Safari PWA and Capacitor Xcode project'
     git commit --only -m "$commit_message" -- "${changed[@]}"
   fi
 fi
@@ -174,15 +191,15 @@ if [[ -z "$pr_url" ]]; then
   body_file=$(mktemp)
   trap 'rm -f "$body_file"' EXIT
   cat > "$body_file" <<'EOF'
-## Fake Loc web/Supabase integration
+## Fake Loc iPadOS / iOS Support (Safari PWA + Capacitor Xcode)
 
-- Adds optional email authentication and explicit favorite synchronization using the publishable key and row-level security.
-- Replaces legacy public app tables with Fake Loc favorites, routes, and movement profiles.
-- Adds diagnostics and a guarded GitHub publishing helper.
-- Preserves local browser mode; Android and real Auth/Data API validation remain separate.
+- Configures Safari/iPadOS PWA support (`manifest.webmanifest`, Apple touch/PNG icons, safe Service Worker for HTTP/HTTPS, and `safeUuid` fallback for non-HTTPS LAN testing).
+- Improves iPadOS touch ergonomics (`touch-action: none`, callout/selection suppression, 16px inputs, tablet responsive layout, and inline favorite saving).
+- Adds Capacitor 8 iOS/iPadOS wrapper in `ios/` (`TARGETED_DEVICE_FAMILY = "1,2"`, iOS 15.0+, Swift Package Manager) and `.github/workflows/ios.yml` to build `FakeLoc-iOS-unsigned.ipa` on `macos-latest`.
+- Preserves internal simulation scope (iPadOS does not allow apps to alter system-wide GPS).
 
-No automatic merge. Review the Supabase scope and deployment environment before merging.
+No automatic merge. Verify GitHub Actions builds and test on physical iPad before merging.
 EOF
-  pr_url=$(gh pr create --repo "$EXPECTED_REPO" --base "$base" --head "$BRANCH" --title 'Configure Fake Loc Supabase integration' --body-file "$body_file")
+  pr_url=$(gh pr create --repo "$EXPECTED_REPO" --base "$base" --head "$BRANCH" --title 'Add iPadOS/iOS support via Safari PWA and Capacitor Xcode project' --body-file "$body_file")
 fi
 echo "PR: $pr_url"
