@@ -34,7 +34,16 @@ Este documento cataloga as bibliotecas, serviços externos e respectivas licenç
 
 ---
 
-## 3. Dependências da Aplicação Android (`android/`)
+## 3. Dependências da Camada iOS / iPadOS (`ios/`)
+
+| Pacote | Função | Licença |
+| :--- | :--- | :--- |
+| `@capacitor/core` / `@capacitor/ios` | Runtime nativo iOS/iPadOS via WKWebView e Swift Package Manager | MIT |
+| `@capacitor/cli` | Ferramenta de sincronização e preparação do projeto Xcode | MIT |
+
+---
+
+## 4. Dependências da Aplicação Android (`android/`)
 
 | Biblioteca | Função | Licença |
 | :--- | :--- | :--- |
@@ -45,7 +54,7 @@ Este documento cataloga as bibliotecas, serviços externos e respectivas licenç
 
 ---
 
-## 4. Política de Conformidade
+## 5. Política de Conformidade
 
 - Todas as dependências primárias do projeto adotam licenças de código aberto permissivas (MIT, Apache-2.0, BSD-2-Clause).
 - Nenhuma biblioteca ou serviço requer evasão de proteções ou violação de termos de uso de terceiros.

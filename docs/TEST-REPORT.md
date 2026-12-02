@@ -1,6 +1,6 @@
 # Relatório Consolidado de Testes e Validação — Fake Loc
 
-Data da última execução: 17/11/2026.
+Data da última execução: 02/12/2026.
 Ambiente de validação: Linux x86_64, Node v22.23.4 (npm v10.9.9), OpenJDK 21.
 
 ---
@@ -11,9 +11,10 @@ Ambiente de validação: Linux x86_64, Node v22.23.4 (npm v10.9.9), OpenJDK 21.
 | :--- | :--- | :--- | :--- |
 | `web/` | `npm run lint` | ESLint executado sem nenhum erro ou aviso | 0 |
 | `web/` | `npm run typecheck` | TypeScript (`tsc --noEmit`) executado sem nenhum erro de tipagem | 0 |
-| `web/` | `npm test` | Vitest: 4 arquivos de teste, **17 testes aprovados**, 0 falhas, 0 ignorados | 0 |
-| `web/` | `npm run build` | Vite gerou os artefatos de produção em `web/dist/` (HTML, CSS e JS minificados com sourcemaps e gzip otimizados) | 0 |
-| `supabase/` | Validação de sintaxe DDL | `schema.sql` substituído por DDL idempotente sem comandos `DROP TABLE ... CASCADE` | Aprovado |
+| `web/` | `npm test` | Vitest: 4 arquivos de teste, **18 testes aprovados**, 0 falhas, 0 ignorados | 0 |
+| `web/` | `npm run build` | Vite gerou `web/dist/` incluindo `manifest.webmanifest`, `sw.js` e ícones PNG | 0 |
+| `ios/` | `npm install` + `npx cap sync ios` | Capacitor 8 configurado com Swift Package Manager e projeto Xcode gerado em `ios/xcode/` | 0 |
+| `supabase/` | Validação de sintaxe DDL | `schema.sql` idempotente sem comandos `DROP TABLE ... CASCADE` | Aprovado |
 
 ### Detalhamento dos Testes Unitários Web (17 testes)
 1. **`src/geo.test.ts` (4 testes)**:
@@ -32,11 +33,12 @@ Ambiente de validação: Linux x86_64, Node v22.23.4 (npm v10.9.9), OpenJDK 21.
    - Aborto e relatório de erro quando o servidor remoto falha durante a exclusão.
    - Fila de exclusão offline para usuários não autenticados, processada no próximo login/sync.
    - Renovação automática de sessão expirada via `refresh_token` e tratamento de erros do provedor.
-4. **`src/ui/App.test.tsx` (4 testes)**:
+4. **`src/ui/App.test.tsx` (5 testes)**:
    - Renderização inicial da interface e exibição de coordenadas formatadas.
    - Aceitação de coordenadas manuais com vírgula ou ponto decimal.
    - Ação de teleporte atualizando a posição simulada.
    - Pausa e retomada da simulação mantendo a posição exata.
+   - Salvamento inline de favoritos (sem depender de `window.prompt`) e geração de UUID seguro (`safeUuid`) quando `crypto.randomUUID` está indisponível.
 
 ---
 
@@ -54,4 +56,5 @@ Ambiente de validação: Linux x86_64, Node v22.23.4 (npm v10.9.9), OpenJDK 21.
 
 - Os testes unitários do cliente Supabase utilizam simulação (*mocking*) de respostas HTTP para garantir determinismo e independência de rede externa.
 - A compilação Android em CI valida a integridade sintática e de tipos do código Kotlin e a geração do APK debug, mas não substitui o teste em dispositivos físicos reais.
-- A aplicação não foi assinada com chaves de produção (keystore de release para Android ou certificados de assinatura de código para Windows e macOS), o que deve ser realizado em etapa posterior com autorização do proprietário.
+- O build iOS/iPadOS (`xcodebuild`) não pôde ser compilado neste ambiente Linux porque exige macOS + Xcode; o workflow `.github/workflows/ios.yml` foi estruturado para compilar em `macos-latest` após o próximo push, e o `.ipa` resultante precisará de assinatura Apple e validação em um iPad físico.
+- A aplicação não foi assinada com chaves de produção (keystore de release para Android, certificados de assinatura Apple para iOS/macOS ou Windows), o que deve ser realizado em etapa posterior com autorização do proprietário.

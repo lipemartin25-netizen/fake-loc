@@ -183,9 +183,6 @@ export function RealMap({ current, destination, onSelectDestination, gpxData }: 
   return (
     <div className="real-map-wrapper">
       <div ref={containerRef} className="real-map-container" />
-      <div className="map-overlay-badge">
-        <span>{current.latitude.toFixed(5)}, {current.longitude.toFixed(5)}</span>
-      </div>
     </div>
   );
 }

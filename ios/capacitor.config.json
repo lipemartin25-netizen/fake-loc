@@ -1,0 +1,11 @@
+{
+  "appId": "br.com.fakeloc.app",
+  "appName": "Fake Loc",
+  "webDir": "../web/dist",
+  "ios": {
+    "path": "xcode",
+    "contentInset": "automatic",
+    "allowsLinkPreview": false,
+    "scrollEnabled": true
+  }
+}

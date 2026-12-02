@@ -62,8 +62,15 @@ export function Joystick({ current, onMove, speedMps, disabled }: JoystickProps)
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (disabled) return;
+    e.preventDefault();
     setIsInteracting(true);
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (typeof e.currentTarget.setPointerCapture === 'function') {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        /* Some mobile webviews may reject pointer capture on synthetic/multi-touch events. */
+      }
+    }
 
     const onPointerMoveWindow = (ev: PointerEvent) => handlePointerMove(ev);
     const onPointerUpWindow = () => {

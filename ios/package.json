@@ -1,0 +1,21 @@
+{
+  "name": "fake-loc-ios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fake Loc — iOS/iPadOS wrapper via Capacitor (simulação interna para desenvolvimento e testes autorizados)",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build:web": "cd ../web && npm run build",
+    "sync": "npm run build:web && cap sync ios",
+    "open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
